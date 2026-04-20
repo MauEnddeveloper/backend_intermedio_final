@@ -44,7 +44,7 @@ const mysql = require('mysql2');
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'root123',
+    password: 'LOCAL_PASSWORD',
     database: 'employees'
 });
 
@@ -100,5 +100,8 @@ Gestión de incidencias (crear y listar)
 Dashboard con métricas
 Navegación tipo SPA (sin recargar)
 Integración con API externa (clima)
+
+⚠️ Nota:
+Es necesario configurar la conexión a MySQL en db.js con sus credenciales locales.
 
 
