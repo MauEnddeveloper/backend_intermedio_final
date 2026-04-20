@@ -6,24 +6,24 @@ Proyecto Full Stack desarrollado con **Node.js, Express y MySQL**, que permite l
 
 ## 🚀 Tecnologías utilizadas
 
-- Node.js
-- Express
-- MySQL
-- HTML, CSS, JavaScript (Vanilla)
-- Swagger (Documentación de API)
+- Node.js  
+- Express  
+- MySQL  
+- HTML, CSS, JavaScript (Vanilla)  
+- Swagger (Documentación de API)  
 
 ---
 
 ## 📁 Estructura del proyecto
-/backend
-app.js
-db.js
 
-/frontend
-index.html
-styles.css
-layout.js
+/backend  
+├── app.js  
+├── db.js  
 
+/frontend  
+├── index.html  
+├── styles.css  
+├── layout.js  
 
 ---
 
@@ -31,27 +31,27 @@ layout.js
 
 1. Clonar repositorio
 
-bash
-git clone <url-del-repo>
-cd proyecto
-
-2. Instalar dependencias
+```bash
+git clone https://github.com/MauEnddeveloper/backend_intermedio_final.git
+```
+cd backend_intermedio_final
+Instalar dependencias
 npm install
-
-3. Configurar datos en db.js
+Configurar base de datos en backend/db.js
+```
 const mysql = require('mysql2');
 
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'LOCAL_PASSWORD',
+    password: 'TU_PASSWORD',
     database: 'employees'
 });
+```
+Ejecutar servidor
+```nodemon app.js```
 
-4. Ejecutar servidor
-nodemon app.js
-
-🌐 Acceso
+# 🌐 Acceso
 
 Frontend:
 http://localhost:3000
@@ -59,7 +59,7 @@ http://localhost:3000
 Swagger:
 http://localhost:3000/api-docs
 
-📌 Endpoints principales
+# 📌 Endpoints principales
 👤 Empleados
 
 GET /api/empleados
@@ -81,19 +81,19 @@ Crea una nueva incidencia
 Ejemplo JSON:
 
 {
-"emp_no": 10001,
-"tipo": "Falta",
-"fecha": "2026-04-20",
-"descripcion": "No asistió",
-"estatus": "Pendiente"
+  "emp_no": 10001,
+  "tipo": "Falta",
+  "fecha": "2026-04-20",
+  "descripcion": "No asistió",
+  "estatus": "Pendiente"
 }
 
-📊 Dashboard
+# 📊 Dashboard
 
 GET /api/dashboard/resumen
 Obtiene totales de empleados e incidencias
 
-🧠 Funcionalidades
+# 🧠 Funcionalidades
 Visualización de empleados
 Visualización de departamentos
 Gestión de incidencias (crear y listar)
@@ -101,7 +101,25 @@ Dashboard con métricas
 Navegación tipo SPA (sin recargar)
 Integración con API externa (clima)
 
-⚠️ Nota:
-Es necesario configurar la conexión a MySQL en db.js con sus credenciales locales.
+# ⚠️ Configuración importante
 
+Antes de ejecutar el proyecto, es necesario configurar la conexión a MySQL:
+
+Abrir el archivo backend/db.js
+Modificar las credenciales según tu entorno local
+Asegurarse de tener la base de datos employees instalada
+
+Ejemplo:
+
+const connection = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: 'TU_PASSWORD',
+    database: 'employees'
+});
+
+
+# 👨‍💻 Autor
+
+Mauricio Verlon
 
