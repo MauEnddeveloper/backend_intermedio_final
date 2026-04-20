@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SGRH Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>SGRH</h2>
+        <ul>
+            <li id="btnDashboard" class="active">Dashboard</li>
+            <li id="btnEmpleados">Empleados</li>
+            <li id="btnIncidencias">Incidencias</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <div class="topbar">
+            <h1>Dashboard</h1>
+            <div id="clima" class="clima"></div>
+        </div>
+
+        <!-- =========================
+        VISTA DASHBOARD
+        ========================= -->
+        <div id="vistaDashboard">
+
+            <!-- CARDS -->
+            <div class="cards">
+                <div id="resumen" class="card"></div>
+            </div>
+
+            <!-- EMPLEADOS -->
+            <div class="tabla-container">
+                <h2>Empleados</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaEmpleados"></tbody>
+                </table>
+            </div>
+
+            <!-- DEPARTAMENTOS -->
+            <div class="tabla-container">
+                <h2>Departamentos</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaDepartamentos"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- =========================
+        VISTA INCIDENCIAS (OCULTA)
+        ========================= -->
+            <div id="vistaIncidencias" style="display: none;">
+
+                <div class="card">
+                <h3>Nueva Incidencia</h3>
+
+                <input type="number" id="emp_no" placeholder="ID Empleado"><br><br>
+                <input type="text" id="tipo" placeholder="Tipo"><br><br>
+                <input type="date" id="fecha"><br><br>
+                <input type="text" id="descripcion" placeholder="Descripción"><br><br>
+
+                <select id="estatus">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Resuelto">Resuelto</option>
+                </select><br><br>
+
+                <button onclick="crearIncidencia()">Guardar</button>
+                
+            </div>
+
+            <div class="tabla-container">
+                <h2>Incidencias</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID de incidencia</th>
+                            <th>ID de empleado</th>
+                            <th>Empleado</th>
+                            <th>Tipo</th>
+                            <th>Fecha</th>
+                            <th>Descripción</th>
+                            <th>Estatus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaIncidencias"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="layout.js"></script>
+
+</body>
+</html>
